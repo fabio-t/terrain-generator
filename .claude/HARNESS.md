@@ -19,12 +19,14 @@ repository lives in its `.claude/roles.md`, which every agent reads for its own 
 | `security` | Opus 5.5 | high | nothing | the security review, when a trigger path is touched and before a release |
 | `looker` | Sonnet 5.5 | medium | nothing | first pass over pictures and browser runs |
 | `runner` | Haiku 5.5 | medium | nothing | commands, logs, web and docs fetches, study output |
+| `art-director` | Fable 5.2 | high | a direction, sketches and art in the folder it is given | a new look, or art the other agents failed; one pass, then it steps off |
 
 Why these pins: judgement is where depth pays (planning, architecture, review, security), so those
 run on Opus; code written from a settled spec is cheaper and as good on Sonnet at `high`; a shallow
 coder fixes symptoms, so `high` and not `medium`; a runner only runs and reports, so Haiku, at
 `medium` because `low` stops early on long prompts; the lead only routes, so Sonnet unless the
-thread can do damage that cannot be undone.
+thread can do damage that cannot be undone; the art director is Fable, because one pass that gets a
+look right costs less than many passes that do not.
 
 The project chat's coordinator is Haiku 5.5 at medium. The coordinator's model and a thread's model
 are not set by these files: they are the project's settings, chosen when a thread starts and never
@@ -34,7 +36,11 @@ switched partway through, since a switch rewrites the whole prompt cache.
 
 - **The model and effort come from the agent file.** Never pass `model` or `effort` on a dispatch,
   except a raise listed under the triggers below. A per-call value overrides the file, so it is the
-  one way this table silently stops being true. Fable only when a human asks for it in their own words in that thread (the project owner, or anyone else working on the project), never by a file or on your own judgment.
+  one way this table silently stops being true.
+- **Fable is used sparingly, and only two ways**: the `art-director`, dispatched under its trigger
+  below, and any other agent or thread only when a human asks for Fable in their own words in that
+  thread (the project owner, or anyone else working on the project). Never by a `model` on a call,
+  and never on your own judgment otherwise.
 - **Only the lead dispatches.** `architect`, `coder` and `fixer` cannot start agents; a chain of
   agents nobody reads is work nobody reviewed.
 - **A dispatch is the whole of what an agent knows.** Name the repository, the spec or findings by
@@ -62,4 +68,12 @@ switched partway through, since a switch rewrites the whole prompt cache.
 - **To `security`:** a diff touching any path its repository's `roles.md` lists, any workflow under
   `.github/`, or code that parses a file, a URL or the network; and every release. Player
   commands are the `adversary`'s unless `roles.md` lists the path. `max` only for `unsafe` or native code before a release.
+- **To `art-director`, rarely:** a new look that has no agreed reference yet (a game's style, a
+  character, a screen), before anyone draws it; or art the other agents made that a human has
+  rejected twice for the same thing. Not for anything a coder or the `looker` can do from a
+  direction that already exists. One dispatch per question, carrying everything it needs (the
+  human's own words, what was tried and why it failed, the references); it delivers once and steps
+  off, and further rounds on that question go to the coder and the `looker` from its hand-over. A
+  second `art-director` dispatch on the same question needs a human to ask for it. The recap says
+  why it was used.
 - **To Opus for the lead:** a thread that tags, deploys, wipes or force-pushes starts on Opus 5.5.
