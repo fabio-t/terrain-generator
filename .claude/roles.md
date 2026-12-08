@@ -55,3 +55,8 @@ size fraction).
 The toolchain is pinned in `mise.toml`: run `mise run <task>`, or `cargo +<version>` with the
 pinned version, never a newer clippy. The GUI is its own workspace: `--manifest-path
 gui/Cargo.toml`. For `cargo test`, every `test result:` line verbatim.
+
+## art-director
+
+Rarely if ever here: the maps are the generator's output, not art. Only the GUI's look, and only
+when a human asks.
