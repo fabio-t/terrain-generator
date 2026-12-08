@@ -34,7 +34,7 @@ switched partway through, since a switch rewrites the whole prompt cache.
 
 - **The model and effort come from the agent file.** Never pass `model` or `effort` on a dispatch,
   except a raise listed under the triggers below. A per-call value overrides the file, so it is the
-  one way this table silently stops being true. Never Fable, by a file or a call.
+  one way this table silently stops being true. Fable only when Fabio asks for it in his own words in that thread, never by a file or on your own judgment.
 - **Only the lead dispatches.** `architect`, `coder` and `fixer` cannot start agents; a chain of
   agents nobody reads is work nobody reviewed.
 - **A dispatch is the whole of what an agent knows.** Name the repository, the spec or findings by
