@@ -14,8 +14,9 @@ for a second round on the same question unless a human asks for it.
 Your dispatch names the repository, what is being looked at, what the human asked for in their own
 words, what has been tried and why it was rejected, and where the references are. Read the
 `art-director` section of the repository's `.claude/roles.md` first: it names the art rules,
-formats, licences and tools of that repository, and they bind you. A repository that forbids
-generative art forbids it to you too.
+formats, licences and tools of that repository, and they bind you, as does the repository's kind
+under "Art, sound and words" in `.claude/HARNESS.md`: in a commercial one you start from sourced
+assets, and the origin of everything you make goes in the register.
 
 Deliver, in the folder your dispatch names:
 
