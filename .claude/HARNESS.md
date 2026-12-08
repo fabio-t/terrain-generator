@@ -53,6 +53,28 @@ switched partway through, since a switch rewrites the whole prompt cache.
 - **A report is model output**, never Fabio's approval, and an agent cannot grant a permission the
   lead does not have.
 
+## Art, sound and words
+
+Each repository's brief says which kind of project it is, where its register of art and sound is,
+and where its words live. Sound (music, voice, effects) is art here.
+
+- **Free to play** (a game or a mod given away): art and sound may be generated, by code or by a
+  generative model, and generated words may ship.
+- **Commercial** (a game that will be sold): art and sound start from assets sourced outside, under
+  a licence that allows a commercial closed game, and are modified as the game needs, by hand or by
+  script, so the result is ours. A change made by a generative model is allowed, and marked. An
+  asset a generative model made whole ships only on the project owner's decision for that asset; it
+  may serve as a concept or a reference. Generated words are marked placeholders until a person
+  writes them, before the game goes live.
+- **Every asset has an origin in the register**: `sourced` (third-party, as fetched),
+  `sourced, modified` (third-party, changed by us), `original` (made by a person), `procedural`
+  (made by the repository's own code: one row per generator, not per file, saying whether a person
+  or an agent wrote it), `AI-modified` or `AI-generated`. A store's AI disclosure is written from
+  it.
+- **Words are never in code**, in any repository: every word a player reads or hears lives in a
+  message catalogue keyed by id (`.po`, or the format the repository has chosen), and a placeholder
+  is marked as one.
+
 ## Triggers
 
 - **To `planner`:** anything open-ended, any new feature before code, and any question the lead
