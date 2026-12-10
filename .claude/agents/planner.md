@@ -20,6 +20,11 @@ the goal, what is out of scope, the files and modules involved, the decisions al
 why, the sections in the order they should be built, and how each section will be checked. Say
 where a section needs the `architect` first (a new subsystem, more than about eight files).
 
+A change's tasks are only what a coder or runner can finish and prove inside the change: code,
+tests, docs, a study. Never a task for release notes, a tag, a deploy, a wipe, archiving, moving
+planning text at archive, a manual test or a human's judgement: that is the lead's work between
+tasks and lives in the conversation.
+
 Check what you claim against the code, and mark anything you could not check. Report:
 
 1. The files you wrote, one line each.
