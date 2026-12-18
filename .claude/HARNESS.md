@@ -75,6 +75,27 @@ and where its words live. Sound (music, voice, effects) is art here.
   message catalogue keyed by id (`.po`, or the format the repository has chosen), and a placeholder
   is marked as one.
 
+## Context and spend
+
+Cost follows context: every turn pays for everything already read, and a cache miss pays for it again.
+
+- **A subagent is for work whose context should be thrown away** (a long log, a wide search, a
+  review of a whole branch) or that runs in parallel on separate files. A step that needs the
+  lead's context, or that hands its result straight to the next agent, stays in the lead's loop.
+  A subagent returns a summary, so ask it for the answer and the paths, never the raw output.
+- **One review round**: the `adversary` once per branch, then the lead fixes. A second pass only
+  when the fixes were large.
+- **Keep what loads every turn small.** `AGENTS.md` and `CLAUDE.md` hold only what the code cannot
+  show (commands, traps, rules, each with its reason). Procedures longer than a few lines go in a
+  skill or a nested `CLAUDE.md`, loaded when needed. Emphasis in capitals and "think hard" wording
+  add nothing; the effort comes from the agent file. When a model changes, reread these files
+  and cut what the new model no longer needs.
+- **What must survive a compaction is in a file**, not in the conversation: a rule in the brief,
+  a decision in `HANDOFF.md`. A thread resuming after more than an hour with a large history
+  writes a three line handoff (goal, done, next) and continues in a fresh thread.
+- **Read less**: a range of a file rather than the whole, a search before a read, and `/context`
+  when a thread feels heavy.
+
 ## Triggers
 
 - **To `planner`:** anything open-ended, any new feature before code, and any question the lead
