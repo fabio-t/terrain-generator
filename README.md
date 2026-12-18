@@ -410,23 +410,13 @@ you would rather use `jextract` or call it from C/C++.
 ## Development
 
 ```sh
-cargo test --workspace     # Rust unit, integration and doc tests
-cargo clippy --workspace   # lints
-mix test                   # Elixir tests (needs Elixir + Rust)
-./java/build.sh            # Java jar + binding tests (needs JDK 22+ and Rust)
+mise run ci        # fmt, clippy -D warnings, Rust tests, the feature builds
+mise run elixir    # Elixir tests (needs Elixir + Rust)
+mise run java      # Java jar + binding tests (needs JDK 22+ and Rust)
 ```
 
-CI (formatting, clippy, both test suites) runs automatically on pushes
-to `main`, and on demand for any other branch via **Run workflow** on
-the [Actions tab](https://github.com/fabio-t/terrain-generator/actions/workflows/ci.yml)
-— pull requests are not built automatically. Releases
-are cut by running the Release workflow on `main` with `cut`, which tags
-`main` at its version, or by pushing a tag: `v1.2.3` (or `1.2.3`)
-publishes a release with
-CLI binaries for Linux, macOS and Windows attached, plus the Java jar with
-every platform's native library inside it, and release notes taken from
-that version's CHANGELOG section, then publishes to crates.io and Hex; a
-pre-release tag like `v1.2.3-rc1` publishes a GitHub pre-release only.
+Rules, CI and merging are in [`AGENTS.md`](https://github.com/fabio-t/terrain-generator/blob/HEAD/AGENTS.md);
+releases in [`docs/releasing.md`](https://github.com/fabio-t/terrain-generator/blob/HEAD/docs/releasing.md).
 
 ## License
 

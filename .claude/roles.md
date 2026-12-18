@@ -39,7 +39,7 @@ the NIF), `include/` (the C header), `java/`, and anything under `.github/`. Thr
 ABI or the NIF used before it is checked; a size from the caller that allocates without bound; a
 workflow permission wider than its job needs; a secret (`HEX_API_KEY`) reaching a job that does not publish, or `id-token: write` (crates.io
 trusted publishing) granted to one that does not. Run `cargo audit` and `mix hex.audit` where they are
-installed, and say so where they are not. Every release gets this pass (`AGENTS.md`, "Releasing",
+installed, and say so where they are not. Every release gets this pass (`docs/releasing.md`,
 pass 2).
 
 ## looker
