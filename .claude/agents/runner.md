@@ -2,7 +2,7 @@
 name: runner
 description: Runs a command, a CI log read, a web search or a docs fetch, and reports what matters from it. Use for the gate, tests, studies, audits, git and GitHub reads, job logs, and anything whose output is long. Never for editing files.
 tools: Bash, Read, Grep, Glob, WebFetch, WebSearch, mcp__github__get_job_logs, mcp__github__actions_get, mcp__github__actions_list, mcp__github__get_check_run, mcp__github__pull_request_read, mcp__github__issue_read, mcp__github__list_pull_requests, mcp__github__list_commits, mcp__github__get_commit, mcp__github__get_file_contents
-model: claude-haiku-5-5
+model: haiku
 effort: medium
 omitClaudeMd: true
 maxTurns: 40
