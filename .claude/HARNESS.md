@@ -13,7 +13,7 @@ which every agent reads for its own role.
 | `architect` | Opus | medium, high when triggered | a scaffold and `HANDOFF.md` in a worktree | a new subsystem, a change across many files, an unknown root cause |
 | `coder` | Sonnet | high | its worktree | one section of a spec or scaffold, then the gate on what it touched |
 | `fixer` | Sonnet | medium | its worktree | a failing CI job, a round of review findings |
-| `adversary` | Opus | medium, high when triggered | nothing | one review of the whole branch before a merge |
+| `adversary` | Opus | medium, high when triggered | nothing | one review of the whole branch before a merge, and one before a release |
 | `security` | Opus | high | nothing | the security review, when a trigger path is touched and before a release |
 | `looker` | Sonnet | medium | nothing | first pass over pictures and browser runs |
 | `runner` | Haiku | medium | nothing | commands, logs, web and docs fetches, study output |
@@ -119,5 +119,5 @@ again.
   second `art-director` dispatch on the same question needs a human to ask for it. The recap says
   why it was used.
 - **Before every tag or published release:** `adversary` and `security` both run over everything
-  since the last one, with that tag as their base, whatever was reviewed at merge. The lead reports
+  since the last one, with that tag as their base (the whole repository where there is none), whatever was reviewed at merge. The lead reports
   what each found before the tag is cut.

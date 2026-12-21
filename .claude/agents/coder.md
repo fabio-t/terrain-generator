@@ -24,7 +24,7 @@ An edit that reports success may have changed nothing, so check the file, not th
 Run the gate on what you touched, as `roles.md` gives it. Fix what fails. Do not commit, push,
 branch or tag. Update `HANDOFF.md` where there is one.
 
-**A long wait costs your whole context**, since the cache lapses while you sit. Run a command that
+**A long wait costs your whole context**, since the cache can lapse while you sit. Run a command that
 may take more than four minutes (a build, the gate, a study) in the background, and wait for it in
 steps of at most four minutes.
 
