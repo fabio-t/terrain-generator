@@ -10,14 +10,14 @@ repository lives in its `.claude/roles.md`, which every agent reads for its own 
 
 | Role | Model | Effort | Writes | Job |
 |---|---|---|---|---|
-| lead (the thread) | Sonnet 5.5; Opus 5.5 for a release or deploy thread | medium | commits and merges what review passed | routes, reads summaries, asks Fabio |
-| `planner` | Opus 5.5 | high | planning docs and specs only | specs, plans, the questions the lead cannot answer from the files |
-| `architect` | Opus 5.5 | medium, high when triggered | a scaffold and `HANDOFF.md` in a worktree | a new subsystem, a change across many files, an unknown root cause |
-| `coder` | Sonnet 5.5 | high | its worktree | one section of a spec or scaffold, then the gate on what it touched |
-| `fixer` | Sonnet 5.5 | medium | its worktree | a failing CI job, a round of review findings |
-| `adversary` | Opus 5.5 | medium, high when triggered | nothing | one review of the whole branch before a merge |
-| `security` | Opus 5.5 | high | nothing | the security review, when a trigger path is touched and before a release |
-| `looker` | Sonnet 5.5 | medium | nothing | first pass over pictures and browser runs |
+| lead (the thread) | Sonnet 5.6; Opus 5.6 for a release or deploy thread | medium | commits and merges what review passed | routes, reads summaries, asks Fabio |
+| `planner` | Opus 5.6 | high | planning docs and specs only | specs, plans, the questions the lead cannot answer from the files |
+| `architect` | Opus 5.6 | medium, high when triggered | a scaffold and `HANDOFF.md` in a worktree | a new subsystem, a change across many files, an unknown root cause |
+| `coder` | Sonnet 5.6 | high | its worktree | one section of a spec or scaffold, then the gate on what it touched |
+| `fixer` | Sonnet 5.6 | medium | its worktree | a failing CI job, a round of review findings |
+| `adversary` | Opus 5.6 | medium, high when triggered | nothing | one review of the whole branch before a merge |
+| `security` | Opus 5.6 | high | nothing | the security review, when a trigger path is touched and before a release |
+| `looker` | Sonnet 5.6 | medium | nothing | first pass over pictures and browser runs |
 | `runner` | Haiku 5.5 | medium | nothing | commands, logs, web and docs fetches, study output |
 | `art-director` | Fable 5.2 | high | a direction, sketches and art in the folder it is given | a new look, or art the other agents failed; one pass, then it steps off |
 
@@ -119,4 +119,4 @@ Cost follows context: every turn pays for everything already read, and a cache m
   off, and further rounds on that question go to the coder and the `looker` from its hand-over. A
   second `art-director` dispatch on the same question needs a human to ask for it. The recap says
   why it was used.
-- **To Opus for the lead:** a thread that tags, deploys, wipes or force-pushes starts on Opus 5.5.
+- **To Opus for the lead:** a thread that tags, deploys, wipes or force-pushes starts on Opus 5.6.

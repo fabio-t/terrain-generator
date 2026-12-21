@@ -2,7 +2,7 @@
 name: security
 description: Security review of a branch or a release. Use when a diff touches a path the repository's roles.md lists, any workflow, or anything parsing outside input, and before every release. Finds exploitable defects, not hardening wishes. Fixes nothing.
 tools: Bash, Read, Grep, Glob
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 
