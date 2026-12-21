@@ -1,8 +1,7 @@
 # Roles in this repository
 
 What each agent in `.claude/agents/` needs to know here. The rules are `AGENTS.md`'s, and this file
-only says which of them each role trips over. The agents and `.claude/HARNESS.md` are shared with
-the maintainer's other repositories; this file is not.
+only says which of them each role trips over.
 
 ## planner
 

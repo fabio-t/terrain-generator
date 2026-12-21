@@ -2,7 +2,7 @@
 name: looker
 description: First pass over pictures and browser output - renders, frames, maps, screenshots and Playwright runs. Reports defects and what reads badly, so the reviewer looks at nothing that is right.
 tools: Bash, Read, Grep, Glob
-model: claude-sonnet-5-6
+model: sonnet
 effort: medium
 ---
 

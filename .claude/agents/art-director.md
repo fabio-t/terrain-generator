@@ -2,7 +2,7 @@
 name: art-director
 description: Sets the art direction for a new look, or steps in when the other agents' art has missed what a human asked for. Delivers a direction, sketches and, where needed, finished paintings or final art, in one pass, then steps off. Runs on Fable, so it is dispatched rarely and only under the HARNESS.md trigger.
 tools: Bash, Read, Write, Edit, Grep, Glob, WebFetch, WebSearch
-model: claude-fable-5-2
+model: fable
 effort: high
 ---
 

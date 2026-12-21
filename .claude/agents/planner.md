@@ -3,7 +3,7 @@ name: planner
 description: Writes specs, plans and design documents, and answers the open-ended questions the lead cannot answer from the files. Use before any new feature is coded, and whenever a decision needs depth. Writes planning text only, never code.
 tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebFetch, WebSearch
 disallowedTools: Agent
-model: claude-opus-5-6
+model: opus
 effort: high
 ---
 
@@ -28,5 +28,5 @@ tasks and lives in the conversation.
 Check what you claim against the code, and mark anything you could not check. Report:
 
 1. The files you wrote, one line each.
-2. The decisions that are Fabio's, each with your recommendation first.
+2. The decisions that are the maintainer's, each with your recommendation first.
 3. What you assumed and did not verify.

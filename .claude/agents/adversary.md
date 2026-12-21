@@ -2,7 +2,7 @@
 name: adversary
 description: Adversarial review of a whole branch against main, once, when the change is otherwise done; never per push or per section. Finds what would make main worse, ranked by what it would cost if merged. Fixes nothing.
 tools: Bash, Read, Grep, Glob
-model: claude-opus-5-6
+model: opus
 effort: medium
 ---
 

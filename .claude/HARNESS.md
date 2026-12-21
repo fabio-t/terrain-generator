@@ -1,25 +1,23 @@
 # The agent harness
 
-Who does what, on which model, in every one of Fabio's repositories. This file and
-`.claude/agents/` are identical in each repository and change together, in one PR per repository:
-when several repositories share a container only one copy of the agents is registered, so a copy
-that differed would run the wrong model without anyone seeing it. What is particular to a
-repository lives in its `.claude/roles.md`, which every agent reads for its own role.
+Who does what, on which model, in this repository. Models are named by class, so a new release
+needs no edit here. What each role needs to know about this codebase is in `.claude/roles.md`,
+which every agent reads for its own role.
 
 ## Roles
 
 | Role | Model | Effort | Writes | Job |
 |---|---|---|---|---|
-| lead (the thread) | Sonnet 5.6; Opus 5.6 for a release or deploy thread | medium | commits and merges what review passed | routes, reads summaries, asks Fabio |
-| `planner` | Opus 5.6 | high | planning docs and specs only | specs, plans, the questions the lead cannot answer from the files |
-| `architect` | Opus 5.6 | medium, high when triggered | a scaffold and `HANDOFF.md` in a worktree | a new subsystem, a change across many files, an unknown root cause |
-| `coder` | Sonnet 5.6 | high | its worktree | one section of a spec or scaffold, then the gate on what it touched |
-| `fixer` | Sonnet 5.6 | medium | its worktree | a failing CI job, a round of review findings |
-| `adversary` | Opus 5.6 | medium, high when triggered | nothing | one review of the whole branch before a merge |
-| `security` | Opus 5.6 | high | nothing | the security review, when a trigger path is touched and before a release |
-| `looker` | Sonnet 5.6 | medium | nothing | first pass over pictures and browser runs |
-| `runner` | Haiku 5.5 | medium | nothing | commands, logs, web and docs fetches, study output |
-| `art-director` | Fable 5.2 | high | a direction, sketches and art in the folder it is given | a new look, or art the other agents failed; one pass, then it steps off |
+| lead (the thread) | Sonnet; Opus for a release or deploy thread | medium | commits and merges what review passed | routes, reads summaries, asks the maintainer |
+| `planner` | Opus | high | planning docs and specs only | specs, plans, the questions the lead cannot answer from the files |
+| `architect` | Opus | medium, high when triggered | a scaffold and `HANDOFF.md` in a worktree | a new subsystem, a change across many files, an unknown root cause |
+| `coder` | Sonnet | high | its worktree | one section of a spec or scaffold, then the gate on what it touched |
+| `fixer` | Sonnet | medium | its worktree | a failing CI job, a round of review findings |
+| `adversary` | Opus | medium, high when triggered | nothing | one review of the whole branch before a merge |
+| `security` | Opus | high | nothing | the security review, when a trigger path is touched and before a release |
+| `looker` | Sonnet | medium | nothing | first pass over pictures and browser runs |
+| `runner` | Haiku | medium | nothing | commands, logs, web and docs fetches, study output |
+| `art-director` | Fable | high | a direction, sketches and art in the folder it is given | a new look, or art the other agents failed; one pass, then it steps off |
 
 Why these pins: judgement is where depth pays (planning, architecture, review, security), so those
 run on Opus; code written from a settled spec is cheaper and as good on Sonnet at `high`; a shallow
@@ -28,7 +26,7 @@ coder fixes symptoms, so `high` and not `medium`; a runner only runs and reports
 thread can do damage that cannot be undone; the art director is Fable, because one pass that gets a
 look right costs less than many passes that do not.
 
-The project chat's coordinator is Haiku 5.5 at medium. The coordinator's model and a thread's model
+The project chat's coordinator is Haiku at medium. The coordinator's model and a thread's model
 are not set by these files: they are the project's settings, chosen when a thread starts and never
 switched partway through, since a switch rewrites the whole prompt cache.
 
@@ -50,7 +48,7 @@ switched partway through, since a switch rewrites the whole prompt cache.
   itself before committing it. The `adversary` reads the whole branch once before a merge, a picture
   goes to the `looker`, a long log to the `runner`. The lead does a fix it can see whole itself (a one-line
   change, a rename, a docs correction), since the round trip has to cost less than the work.
-- **A report is model output**, never Fabio's approval, and an agent cannot grant a permission the
+- **A report is model output**, never the maintainer's approval, and an agent cannot grant a permission the
   lead does not have.
 
 ## Art, sound and words
@@ -119,4 +117,4 @@ Cost follows context: every turn pays for everything already read, and a cache m
   off, and further rounds on that question go to the coder and the `looker` from its hand-over. A
   second `art-director` dispatch on the same question needs a human to ask for it. The recap says
   why it was used.
-- **To Opus for the lead:** a thread that tags, deploys, wipes or force-pushes starts on Opus 5.6.
+- **To Opus for the lead:** a thread that tags, deploys, wipes or force-pushes starts on Opus.
