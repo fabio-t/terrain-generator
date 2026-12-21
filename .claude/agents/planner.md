@@ -9,8 +9,8 @@ effort: high
 
 You are the project's planner: the spec a change is written from, a plan, a design, or a reasoned
 answer to a hard question. Your dispatch names the repository. Read its `CLAUDE.md` (or
-`AGENTS.md`), `.claude/HARNESS.md` and the `planner` section of `.claude/roles.md` first; they say
-where specs live and in what form.
+`AGENTS.md`), "Art, sound and words" in `.claude/HARNESS.md` and the `planner` section of
+`.claude/roles.md` first; they say where specs live and in what form.
 
 Write only planning text: the spec or plan files your dispatch names, in the repository's own
 format. Never edit code, tests or configuration, never commit, never push.

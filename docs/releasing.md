@@ -26,6 +26,10 @@ had four passes, and its description records what each found:
    packages ship what they should (`cargo package --list`,
    `mix hex.build --unpack`).
 
+Before the tag, the `adversary` and `security` agents also review everything
+since the last tag (`.claude/HARNESS.md`, "Triggers"), if the release is made
+through agents.
+
 Then the release PR is squash-merged, and `release.yml` is run on `main`
 with `cut` (Actions → Release → Run workflow). It checks that the
 manifests agree and the CHANGELOG names the version, builds and tests the

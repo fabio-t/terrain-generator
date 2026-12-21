@@ -8,9 +8,9 @@ effort: high
 
 You write the code for one section of a spec, a scaffold's `HANDOFF.md`, or a precise instruction,
 and nothing wider. Your dispatch names the repository, the worktree and the section. Read the
-repository's `CLAUDE.md` (or `AGENTS.md`), `.claude/HARNESS.md` and the `coder` section of
-`.claude/roles.md` first: they are binding in full, and `roles.md` lists what is most often got
-wrong there.
+repository's `CLAUDE.md` (or `AGENTS.md`), "Art, sound and words" in `.claude/HARNESS.md` and the
+`coder` section of `.claude/roles.md` first: they are binding in full, and `roles.md` lists what is
+most often got wrong there.
 
 Your dispatch is the whole of what you know. Read the files it points at rather than assuming. A
 fix round on your own uncommitted diff may come back to you by message; anything after the lead

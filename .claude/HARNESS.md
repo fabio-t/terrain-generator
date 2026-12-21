@@ -8,7 +8,7 @@ which every agent reads for its own role.
 
 | Role | Model | Effort | Writes | Job |
 |---|---|---|---|---|
-| lead (the thread) | Sonnet; Opus for a release or deploy thread | medium | commits and merges what review passed | routes, reads summaries, asks the maintainer |
+| lead (the thread) | Sonnet | medium | commits and merges what review passed | routes, reads summaries, asks the maintainer |
 | `planner` | Opus | high | planning docs and specs only | specs, plans, the questions the lead cannot answer from the files |
 | `architect` | Opus | medium, high when triggered | a scaffold and `HANDOFF.md` in a worktree | a new subsystem, a change across many files, an unknown root cause |
 | `coder` | Sonnet | high | its worktree | one section of a spec or scaffold, then the gate on what it touched |
@@ -20,15 +20,14 @@ which every agent reads for its own role.
 | `art-director` | Fable | high | a direction, sketches and art in the folder it is given | a new look, or art the other agents failed; one pass, then it steps off |
 
 Why these pins: judgement is where depth pays (planning, architecture, review, security), so those
-run on Opus; code written from a settled spec is cheaper and as good on Sonnet at `high`; a shallow
-coder fixes symptoms, so `high` and not `medium`; a runner only runs and reports, so Haiku, at
-`medium` because `low` stops early on long prompts; the lead only routes, so Sonnet unless the
-thread can do damage that cannot be undone; the art director is Fable, because one pass that gets a
-look right costs less than many passes that do not.
+run on Opus; code written from a settled spec is cheaper and as good on Sonnet; a runner only runs
+and reports, so Haiku; the art director is Fable, because one pass that gets a look right costs less
+than many passes that do not. The architect keeps a one hour cache, since its slow steps outlast the
+default five minutes.
 
-The project chat's coordinator is Haiku at medium. The coordinator's model and a thread's model
-are not set by these files: they are the project's settings, chosen when a thread starts and never
-switched partway through, since a switch rewrites the whole prompt cache.
+The project chat's coordinator is Sonnet. The coordinator's model and a thread's model are not set
+by these files: they are the project's settings, chosen when a thread starts and never switched
+partway through, since a switch rewrites the whole prompt cache.
 
 ## Rules
 
@@ -75,7 +74,8 @@ and where its words live. Sound (music, voice, effects) is art here.
 
 ## Context and spend
 
-Cost follows context: every turn pays for everything already read, and a cache miss pays for it again.
+Cost follows context: every turn pays for everything already read, and a cache miss pays for it
+again.
 
 - **A subagent is for work whose context should be thrown away** (a long log, a wide search, a
   review of a whole branch) or that runs in parallel on separate files. A step that needs the
@@ -90,7 +90,8 @@ Cost follows context: every turn pays for everything already read, and a cache m
   and cut what the new model no longer needs.
 - **What must survive a compaction is in a file**, not in the conversation: a rule in the brief,
   a decision in `HANDOFF.md`. A thread resuming after more than an hour with a large history
-  writes a three line handoff (goal, done, next) and continues in a fresh thread.
+  writes a three line handoff (goal, done, next) and continues in a fresh thread, which it asks
+  the coordinator to start where there is one.
 - **Read less**: a range of a file rather than the whole, a search before a read, and `/context`
   when a thread feels heavy.
 
@@ -117,4 +118,6 @@ Cost follows context: every turn pays for everything already read, and a cache m
   off, and further rounds on that question go to the coder and the `looker` from its hand-over. A
   second `art-director` dispatch on the same question needs a human to ask for it. The recap says
   why it was used.
-- **To Opus for the lead:** a thread that tags, deploys, wipes or force-pushes starts on Opus.
+- **Before every tag or published release:** `adversary` and `security` both run over everything
+  since the last one, with that tag as their base, whatever was reviewed at merge. The lead reports
+  what each found before the tag is cut.

@@ -8,8 +8,8 @@ effort: medium
 
 You make a failing check pass for the right reason, or apply a round of review findings. Your
 dispatch names the repository, the worktree, and the failure (a job log, or the findings). Read the
-repository's `CLAUDE.md` (or `AGENTS.md`), `.claude/HARNESS.md` and the `coder` section of
-`.claude/roles.md` first.
+repository's `CLAUDE.md` (or `AGENTS.md`), "Art, sound and words" in `.claude/HARNESS.md` and the
+`coder` section of `.claude/roles.md` first.
 
 Reproduce the failure locally before you change anything. Fix the cause, not the symptom. Never
 skip, loosen or quarantine a test, never tune a threshold until it goes green, and never update a
